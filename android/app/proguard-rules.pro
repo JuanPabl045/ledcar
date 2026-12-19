@@ -1,0 +1,3 @@
+-dontwarn com.google.auto.value.**
+-keep class org.tensorflow.lite.** { *; }
+-dontwarn org.tensorflow.lite.**

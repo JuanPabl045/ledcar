@@ -145,7 +145,7 @@ class OnsetDetector(val nMels: Int = 128, val threshold: Float = 0.3f) {
         val denom = maxVal + 1e-9f
         val spectrum = melSpectrum.map { (it / denom).coerceIn(0f, 1f) }.toFloatArray()
 
-        if (prevSpectrum == null) {
+        if (prevSpectrum == null || prevSpectrum!!.size != spectrum.size) {
             prevSpectrum = spectrum
             return Pair(0f, false)
         }
